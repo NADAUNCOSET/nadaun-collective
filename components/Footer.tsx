@@ -166,10 +166,10 @@ const Footer: React.FC<FooterProps> = ({ onContactClick }) => {
             <div className="flex flex-col gap-1">
               <span className="font-bold text-sm text-white/70 mb-1">NADAUN COLLECTIVE</span>
               <p>서울특별시 영등포구 영등포로33길 18, 1층</p>
-              <p>T. 02-6053-6231 · E. info@nadaun.co</p>
+              <p>T. <a href="tel:02-6053-6231" className="text-inherit no-underline">02-6053-6231</a> · E. <a href="mailto:info@nadaun.co" className="text-inherit no-underline">info@nadaun.co</a></p>
             </div>
             <div className="flex flex-col md:items-end gap-2">
-              <a href="/services-guide.html" className="text-white/70 hover:text-white">나다운 서비스 분야별 안내 ↗</a>
+              <a href="/services-guide" className="text-white/70 hover:text-white">나다운 서비스 분야별 안내 ↗</a>
               <p className="text-gray-700">© 2026 NADAUN COLLECTIVE. All Rights Reserved.</p>
             </div>
           </motion.div>

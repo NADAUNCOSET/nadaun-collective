@@ -19,6 +19,24 @@ const GlobalNetworkOverlay = lazy(() => import('./components/GlobalNetworkOverla
 const PortfolioOverlay = lazy(() => import('./components/PortfolioOverlay'));
 import { motion, useScroll, useSpring, AnimatePresence, useMotionValue } from 'framer-motion';
 
+// Shareable addresses for the existing detail views (2026-12-07). Opening a view only
+// replaces the address bar entry, so motion, scroll and the back button behave as before.
+const OVERLAY_ROUTES: Record<string, string> = {
+  about: '/about',
+  portfolio: '/portfolio',
+  contact: '/contact',
+  starlogin: '/starlogin',
+  insights: '/insights',
+  'integrated-solution': '/integrated-solution',
+  'global-network': '/global-network',
+  'digital-signage': '/digital-signage',
+  'production-solution': '/production-solution',
+};
+const routeToOverlay = (pathname: string, hash: string): string | null => {
+  const key = (hash.replace(/^#/, '') || pathname.replace(/^\/+|\/+$/g, '')).toLowerCase();
+  return key && Object.hasOwn(OVERLAY_ROUTES, key) ? key : null;
+};
+
 const App: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -86,6 +104,25 @@ const App: React.FC = () => {
     setActiveOverlay(id);
   };
   const backToHub = () => setActiveOverlay(null);
+
+  // Open the view named by the address (path or hash) once the intro has finished.
+  const [routeHandled, setRouteHandled] = useState(false);
+  useEffect(() => {
+    if (!introFinished || routeHandled) return;
+    setRouteHandled(true);
+    const id = routeToOverlay(window.location.pathname, window.location.hash);
+    if (id) handleNavClick(id);
+  }, [introFinished, routeHandled]);
+
+  // Keep the address bar in step with the open view without adding history entries.
+  useEffect(() => {
+    if (!routeHandled) return;
+    const routeId = activeOverlay === 'ai-lab' ? (labSection === 'production' ? 'production-solution' : labSection === 'signage' ? 'digital-signage' : null) : activeOverlay;
+    const path = (routeId && OVERLAY_ROUTES[routeId]) || '/';
+    if (path === '/' && window.location.pathname === '/' && !routeToOverlay('/', window.location.hash)) return;
+    const next = path + window.location.search;
+    if (window.location.pathname + window.location.search + window.location.hash !== next) window.history.replaceState(window.history.state, '', next);
+  }, [activeOverlay, labSection, routeHandled]);
   const closeOverlay = () => setActiveOverlay(null);
 
   return (

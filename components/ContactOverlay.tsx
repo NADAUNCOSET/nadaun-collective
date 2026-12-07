@@ -356,9 +356,9 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose, initia
                       )}
                     </div>
                     <div className="mt-16 pt-8 border-t border-white/8 flex flex-col md:flex-row gap-2 text-white/25 text-xs font-light tracking-normal">
-                      <span>info@nadaun.co</span>
+                      <a href="mailto:info@nadaun.co" className="text-inherit no-underline">info@nadaun.co</a>
                       <span className="hidden md:inline mx-3">·</span>
-                      <span>02-6053-6231</span>
+                      <a href="tel:02-6053-6231" className="text-inherit no-underline">02-6053-6231</a>
                       <span className="hidden md:inline mx-3">·</span>
                       <span>서울 영등포구 영등포로33길 18, 1층</span>
                     </div>

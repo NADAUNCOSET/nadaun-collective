@@ -14,7 +14,7 @@ test('compiled assets retain public cache and security headers', async () => {
   assert.equal(response.headers.get('x-frame-options'), 'DENY');
   assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
 });
-test('extensionless application navigation falls back to compiled index, missing files stay 404', async () => {
+test('named detail addresses serve the compiled index, unknown addresses and missing files are 404', async () => {
   const visited = [];
   const env = { ASSETS: { fetch: async request => {
     const path = new URL(request.url).pathname;
@@ -22,13 +22,38 @@ test('extensionless application navigation falls back to compiled index, missing
     // Static Assets normalizes /index.html to /; fetching / internally avoids
     // redirecting the visitor away from their original application route.
     if (path === '/index.html') return new Response(null, { status: 307, headers: { Location: '/' } });
+    if (path === '/404') return new Response('not found page', { status: 200 });
     return new Response(path === '/' ? 'current SPA' : 'missing', { status: path === '/' ? 200 : 404 });
   } } };
   const response = await worker.fetch(new Request('https://example.test/about'), env);
   assert.equal(response.status, 200);
   assert.equal(await response.text(), 'current SPA');
-  assert.deepEqual(visited, ['/about', '/']);
+  assert.deepEqual(visited, ['/']);
   assert.equal((await worker.fetch(new Request('https://example.test/missing.js'), env)).status, 404);
+  const unknown = await worker.fetch(new Request('https://example.test/no-such-page-xyz'), env);
+  assert.equal(unknown.status, 404);
+  assert.equal(await unknown.text(), 'not found page');
+});
+test('plain HTTP moves to HTTPS with 308 and HTTPS responses carry HSTS', async () => {
+  for (const p of ['/', '/contact', '/services-guide?x=1']) {
+    const r = await worker.fetch(new Request('http://collective.nadaun.co' + p), {});
+    assert.equal(r.status, 308); assert.equal(r.headers.get('Location'), 'https://collective.nadaun.co' + p);
+  }
+  const r = await worker.fetch(new Request('https://collective.nadaun.co/assets/a.js'), { ASSETS: { fetch: async () => new Response('x') } });
+  assert.equal(r.headers.get('Strict-Transport-Security'), 'max-age=31536000');
+});
+test('detail addresses get their own title, description and canonical', async () => {
+  const shell = '<html><head><title>나다운 컬렉티브 | NADAUN COLLECTIVE</title><meta name="description" content="home" /><link rel="canonical" href="https://collective.nadaun.co/" /><meta property="og:url" content="https://collective.nadaun.co/" /></head><body></body></html>';
+  const env = { ASSETS: { fetch: async () => new Response(shell, { headers: { 'Content-Type': 'text/html' } }) } };
+  const r = await worker.fetch(new Request('https://collective.nadaun.co/contact'), env);
+  const html = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(html, /<title>프로젝트 문의 \| NADAUN COLLECTIVE<\/title>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/collective\.nadaun\.co\/contact"/);
+  assert.match(html, /og:url" content="https:\/\/collective\.nadaun\.co\/contact"/);
+  assert.doesNotMatch(html, /adsbygoogle/);
+  const slash = await worker.fetch(new Request('https://collective.nadaun.co/contact/'), env);
+  assert.equal(slash.status, 308); assert.equal(slash.headers.get('Location'), 'https://collective.nadaun.co/contact');
 });
 
 test('approved public hosts receive one async loader and account meta without changing content', async () => {

@@ -41,7 +41,7 @@ const build = spawnSync(process.execPath, [path.join(stage, 'node_modules/vite/b
   cwd: stage, stdio: 'inherit', env: { ...process.env, TMP: taskTmp, TEMP: taskTmp },
 });
 if (build.status !== 0) throw new Error(`Vite build failed: ${build.status}`);
-await fs.writeFile(path.join(output, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.webp\n  Cache-Control: public, max-age=31536000, immutable\n');
+await fs.writeFile(path.join(output, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=31536000\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.webp\n  Cache-Control: public, max-age=31536000, immutable\n');
 const files = [];
 async function inspect(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {

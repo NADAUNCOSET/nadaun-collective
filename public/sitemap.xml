@@ -2,9 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://collective.nadaun.co/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://collective.nadaun.co/services-guide</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://collective.nadaun.co/services-guide</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/about</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/portfolio</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/contact</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/starlogin</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/insights</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/integrated-solution</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/global-network</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/digital-signage</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://collective.nadaun.co/production-solution</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
