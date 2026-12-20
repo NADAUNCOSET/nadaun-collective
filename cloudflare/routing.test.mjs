@@ -85,3 +85,17 @@ test('existing valid AdSense tags are never duplicated', async () => {
   const twice = await publicAdsResponse(new Response(html, { headers: { 'Content-Type': 'text/html' } }), new Request('https://collective.nadaun.co/'));
   assert.equal(await twice.text(),html);
 });
+
+import { readFileSync } from 'node:fs';
+import { checkHomeJsonLd } from './jsonld-guard.mjs';
+test('home structured data links directly to Collective pages', () => {
+  checkHomeJsonLd(readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
+});
+test('JSON-LD guard catches nested redirects and preserves other services', () => {
+  const block = url => '<script type="application/ld+json">' + JSON.stringify({'@graph': [{url}]}) + '</script>';
+  const good = block('https://photo.nadaun.co/services-guide.html') + block('/services-guide#starlogin');
+  checkHomeJsonLd(good);
+  for (const url of ['https://collective.nadaun.co/services-guide.html', '/services-guide.html?x=1#faq', 'https://nadaun.co/contact.html'])
+    assert.throws(() => checkHomeJsonLd(good + block(url)), /canonical/);
+  assert.throws(() => checkHomeJsonLd(''), /Missing/);
+});
