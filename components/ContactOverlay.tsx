@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface ContactOverlayProps {
   isOpen: boolean;
   onClose: () => void;
-  initialType?: 'signage' | 'solution' | 'annual';
+  initialType?: 'signage' | 'annual';
 }
 
 const SECTION_H = 'min-h-[85vh]';
@@ -56,7 +56,7 @@ const BigQ: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose, initialType }) => {
   const [formState, setFormState] = useState<'idle' | 'sending' | 'sent'>('idle');
-  const [inquiryTypes, setInquiryTypes] = useState({ annual: initialType === 'annual', production: false, promotion: false, signage: initialType === 'signage', solution: initialType === 'solution' });
+  const [inquiryTypes, setInquiryTypes] = useState({ annual: initialType === 'annual', production: false, promotion: false, signage: initialType === 'signage' });
 
   const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -80,7 +80,6 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose, initia
         inquiryTypes.production && '광고 제작',
         inquiryTypes.promotion && '광고 홍보',
         inquiryTypes.signage && '사이니지 제작',
-        inquiryTypes.solution && '올인원 솔루션 제작',
       ].filter(Boolean).join(', ');
       object['문의_분야'] = types;
       // 어느 사이트에서 온 문의인지 표기 (대표 룰 2026-06-13)
@@ -206,7 +205,6 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose, initia
                         { key: 'production' as const, label: '광고 제작', items: ['영상 촬영', '사진 촬영', 'TVC · CF', '브랜드 필름', '기업 VCR', '3D · 모션그래픽', '지면 · 앨범', '웹 · 디자인'] },
                         { key: 'promotion' as const, label: '광고 홍보 · 송출', items: ['공영 · 지상파', '종합편성', '케이블 PP', 'IPTV 3사', '위성 · 케이블 SO', '지하철 스크린도어', '옥외 전광판', '택시 · 버스', '해외 · 글로벌', '퍼포먼스 · 바이럴'] },
                         { key: 'signage' as const, label: '사이니지 제작', items: ['스마트 TV', '현장 설치', '네트워크 관리', '콘텐츠 편성 · 배포', '제작 플로우 자동화'] },
-                        { key: 'solution' as const, label: '올인원 솔루션 제작', items: ['프리프로덕션 자동화', '기획안', '스토리보드 · 콘티', '애니메틱', '샷리스트'] },
                       ].map(({ key, label, items }) => (
                         <button
                           key={key}
@@ -279,11 +277,11 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({ isOpen, onClose, initia
                         />
                       </motion.div>
                     )}
-                    {(['signage','solution'] as const).map(type => inquiryTypes[type] && <motion.div key={type} className="mt-10" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} transition={{duration:.32,ease:[.16,1,.3,1]}}>
-                      <label className="block text-sm text-white/70 mb-4" htmlFor={`inquiry-${type}`}>{type==='signage'?'사이니지 제작 — 설치 환경과 운영 구상':'올인원 솔루션 제작 — 필요한 제작 업무'}</label>
-                      <textarea id={`inquiry-${type}`} name={type==='signage'?'사이니지제작_상세':'올인원솔루션제작_상세'} rows={3} placeholder={type==='signage'?'설치 국가·지역, 매장 수, TV 수와 인터넷 환경을 알려주세요.':'팀 구성, 제작 유형과 자동화가 필요한 업무를 알려주세요.'} className="w-full bg-transparent border-b border-white/15 focus:border-white pb-3 text-white font-light outline-none placeholder-white/20 resize-none leading-relaxed" style={{fontSize:'clamp(1.05rem,2.2vw,1.6rem)'}}/>
-                      {type==='signage'&&<p className="mt-3 text-xs text-white/50">제작비 300만 원 · TV 및 설치 인건비 별도</p>}
-                    </motion.div>)}
+                    {inquiryTypes.signage && <motion.div className="mt-10" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} transition={{duration:.32,ease:[.16,1,.3,1]}}>
+                      <label className="block text-sm text-white/70 mb-4" htmlFor="inquiry-signage">사이니지 제작 — 설치 환경과 운영 구상</label>
+                      <textarea id="inquiry-signage" name="사이니지제작_상세" rows={3} placeholder="설치 국가·지역, 매장 수, TV 수와 인터넷 환경을 알려주세요." className="w-full bg-transparent border-b border-white/15 focus:border-white pb-3 text-white font-light outline-none placeholder-white/20 resize-none leading-relaxed" style={{fontSize:'clamp(1.05rem,2.2vw,1.6rem)'}}/>
+                      <p className="mt-3 text-xs text-white/50">제작비 300만 원 · TV 및 설치 인건비 별도</p>
+                    </motion.div>}
                   </SectionReveal>
                 </section>
 

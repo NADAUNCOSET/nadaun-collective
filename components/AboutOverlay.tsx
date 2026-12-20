@@ -35,7 +35,6 @@ const TIMELINE = [
   { year: '2023', title: '브랜드 필름\nVCR 제작', image:'https://media.nadaun.co/video/가로/20231013_GAONCHIPS_FX_최종 AD_1080p.jpg', caption:'2023 · GAONCHIPS' },
   { year: '2024', title: '난컴퍼니\nMCN 설립', image:'/hero/pepsi-festa.webp', caption:'2024 · PEPSI FESTA' },
   { year: '2025', title: 'TVC 송출\n오프라인 광고', image:'https://media.nadaun.co/video/가로/20251020 Livernovo v1 15s final_ WEB HIGH AD_1080p.jpg', caption:'2025 · LIVERNOVO' },
-  { year: '2026', title: 'ALL IN ONE\n솔루션', highlight: true, image:'https://media.nadaun.co/allinone/projects/NIKE-OLIVE-BURGUNDY-12-SCENE-MAGAZINE-FILM/01_STILL/S01_HERO-26ec0115fb772ac7.webp', caption:'2026 · ALL IN ONE 콘셉트 프리뷰' },
 ];
 
 const PARTNERS = [
@@ -227,7 +226,6 @@ const TimelineSlide: React.FC<{
 // ── Chapter 3 — One-by-one dissolve timeline with year rail ───────────────────
 const Chapter3: React.FC<{ g: MotionValue<number> }> = ({ g }) => {
   const p = useTransform(g, [C3S+.015, Math.min(1,C3E+.024)], [0, 1]);
-  // exitOp delayed so ALL IN ONE 솔루션 (last slide) is fully visible before fade
   const exitOp = useTransform(p, [0.94, 1.00], [1, 0]);
 
   // Year indicator slides along the rail (from 0% to ~86% then anchors at last)

@@ -30,7 +30,6 @@ const OVERLAY_ROUTES: Record<string, string> = {
   'integrated-solution': '/integrated-solution',
   'global-network': '/global-network',
   'digital-signage': '/digital-signage',
-  'production-solution': '/production-solution',
 };
 const routeToOverlay = (pathname: string, hash: string): string | null => {
   const key = (hash.replace(/^#/, '') || pathname.replace(/^\/+|\/+$/g, '')).toLowerCase();
@@ -50,8 +49,8 @@ const App: React.FC = () => {
   const [introFinished, setIntroFinished] = useState(false);
   const [hubRevealStarted, setHubRevealStarted] = useState(false);
   const [activeOverlay, setActiveOverlay] = useState<string | null>(null);
-  const [inquiryPreset, setInquiryPreset] = useState<'signage'|'solution'|'annual'|undefined>();
-  const [labSection, setLabSection] = useState<'overview'|'production'|'signage'>('overview');
+  const [inquiryPreset, setInquiryPreset] = useState<'signage'|'annual'|undefined>();
+  const [labSection, setLabSection] = useState<'overview'|'signage'>('overview');
   // 기본 2안(이미지 타일). 1안 리스트 비교는 ?hub=1 로만 접근 (검수용)
   const [hubVersion] = useState<1 | 2>(() =>
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hub') === '1' ? 1 : 2
@@ -95,10 +94,9 @@ const App: React.FC = () => {
     return () => { document.body.style.overflow = ''; };
   }, [activeOverlay]);
 
-  const openLab = (section:'overview'|'production'|'signage') => { setLabSection(section); setActiveOverlay('ai-lab'); };
+  const openLab = (section:'overview'|'signage') => { setLabSection(section); setActiveOverlay('ai-lab'); };
   const handleNavClick = (id: string) => {
     if(id==='contact')setInquiryPreset(undefined);
-    if(id==='production-solution'){openLab('production');return;}
     if(id==='digital-signage'){openLab('signage');return;}
     if(id==='ai-lab')setLabSection('overview');
     setActiveOverlay(id);
@@ -117,7 +115,7 @@ const App: React.FC = () => {
   // Keep the address bar in step with the open view without adding history entries.
   useEffect(() => {
     if (!routeHandled) return;
-    const routeId = activeOverlay === 'ai-lab' ? (labSection === 'production' ? 'production-solution' : labSection === 'signage' ? 'digital-signage' : null) : activeOverlay;
+    const routeId = activeOverlay === 'ai-lab' ? (labSection === 'signage' ? 'digital-signage' : null) : activeOverlay;
     const path = (routeId && OVERLAY_ROUTES[routeId]) || '/';
     if (path === '/' && window.location.pathname === '/' && !routeToOverlay('/', window.location.hash)) return;
     const next = path + window.location.search;
@@ -162,7 +160,7 @@ const App: React.FC = () => {
         <div className="collective-overlays"><Suspense fallback={<div className="fixed inset-0 z-[100] grid place-items-center bg-[#1a1a1a]" role="status"><span className="text-sm text-white/60">Loading…</span><button type="button" onClick={closeOverlay} className="absolute top-4 right-4 w-11 h-11" aria-label="닫기">×</button></div>}>
         {activeOverlay === 'starlogin' && <StarloginOverlay onClose={closeOverlay} onContactClick={() => {setInquiryPreset(undefined);setActiveOverlay('contact');}}/>}
         {activeOverlay === 'about' && (<AboutOverlay isOpen={activeOverlay === 'about'} onClose={closeOverlay} onNavigate={handleNavClick} onContactClick={() => {setInquiryPreset(undefined);setActiveOverlay('contact');}} />)}
-        {activeOverlay === 'ai-lab' && (<AiInnovationLabOverlay initialSection={labSection} isOpen={activeOverlay === 'ai-lab'} onClose={closeOverlay} onBack={backToHub} onContactClick={() => {setInquiryPreset(labSection==='signage'?'signage':labSection==='production'?'solution':undefined);setActiveOverlay('contact');}} />)}
+        {activeOverlay === 'ai-lab' && (<AiInnovationLabOverlay initialSection={labSection} isOpen={activeOverlay === 'ai-lab'} onClose={closeOverlay} onBack={backToHub} onContactClick={() => {setInquiryPreset(labSection==='signage'?'signage':undefined);setActiveOverlay('contact');}} />)}
         {activeOverlay === 'insights' && (<InsightsOverlay
           isOpen={activeOverlay === 'insights'}
           onClose={closeOverlay}

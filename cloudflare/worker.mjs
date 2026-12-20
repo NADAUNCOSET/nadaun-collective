@@ -11,7 +11,7 @@ const adsenseLoader = '<script async src="https://pagead2.googlesyndication.com/
 // with its own title, description and canonical; anything else unknown is a real 404.
 const SITE = 'https://collective.nadaun.co';
 export const spaRoutes = {
-  '/about': ['회사 소개 | NADAUN COLLECTIVE', '나다운 컬렉티브의 연혁과 7가지 베네핏, 스토리텔링 기반 비주얼 콘텐츠 솔루션을 소개합니다.'],
+  '/about': ['회사 소개 | NADAUN COLLECTIVE', '나다운 컬렉티브의 연혁과 6가지 베네핏, 스토리텔링 기반 비주얼 콘텐츠 솔루션을 소개합니다.'],
   '/portfolio': ['포트폴리오 | NADAUN COLLECTIVE', '나다운 컬렉티브가 기획하고 제작한 광고·브랜드 필름·행사 스케치 영상 포트폴리오입니다.'],
   '/contact': ['프로젝트 문의 | NADAUN COLLECTIVE', '광고·사진·영상·마케팅 프로젝트 문의를 받습니다. 문의 분야를 고르고 내용을 남겨 주세요.'],
   '/starlogin': ['STARLOGIN | NADAUN COLLECTIVE', 'STARLOGIN 협업으로 국내외 아티스트·인플루언서와 브랜드 캠페인을 연결합니다.'],
@@ -19,7 +19,6 @@ export const spaRoutes = {
   '/integrated-solution': ['통합 솔루션 | NADAUN COLLECTIVE', '브랜드 전략과 비주얼 콘텐츠 제작, 블로그·SNS·유튜브 운영을 잇는 통합 마케팅 솔루션입니다.'],
   '/global-network': ['미디어 · 매체 | NADAUN COLLECTIVE', '디지털·방송·IPTV·옥외 광고 등 브랜드에 맞는 매체를 기획하고 집행합니다.'],
   '/digital-signage': ['디지털 사이니지 | NADAUN COLLECTIVE', '스마트 TV 설치와 네트워크 관리, 사진·영상 콘텐츠 편성과 배포를 함께 운영하는 디지털 사이니지입니다.'],
-  '/production-solution': ['ALL IN ONE SOLUTION | NADAUN COLLECTIVE', '기획안·스토리보드·콘티·애니메틱·샷리스트를 연결하는 나다운 프리제작 솔루션입니다.'],
 };
 const escapeAttr = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 export function routeShell(html, pathname) {

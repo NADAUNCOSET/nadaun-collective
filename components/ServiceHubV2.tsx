@@ -82,15 +82,8 @@ export const ITEMS: HubItem[] = [
     ],
   },
   {
-    id: 'production', num: '04', title: 'ALL IN ONE SOLUTION',
-    kr: '프리제작 솔루션',
-    desc: '기획안 · 스토리보드 · 콘티 · 애니메틱 · 샷리스트를 연결하는 프리프로덕션 자동화 시스템.',
-    color: '#F5F4F0', img: 'https://media.nadaun.co/allinone/projects/NIKE-OLIVE-BURGUNDY-12-SCENE-MAGAZINE-FILM/01_STILL/S01_HERO-26ec0115fb772ac7.webp',
-    links: [{ label: '프리제작 솔루션', overlay: 'production-solution' }],
-  },
-  {
     id: 'starlogin',
-    num: '05',
+    num: '04',
     title: 'STARLOGIN',
     kr: '국내 · 글로벌 에이전시',
     desc: '국내외 아티스트와 인플루언서, 유튜버 · 셀럽 · 왕홍의 협업을 기획합니다. 브랜드와 크리에이터의 적합성을 검토하고 캠페인 목적에 맞게 연결합니다.',
@@ -110,7 +103,7 @@ export const ITEMS: HubItem[] = [
 
   {
     id: 'wedding',
-    num: '06',
+    num: '05',
     title: 'NADAUN WEDDING',
     kr: '웨딩 스냅 · 필름',
     desc: '가장 나다운 순간 — 웨딩 스냅 · 본식 촬영, 두 사람다운 장면을 그대로 기록',
