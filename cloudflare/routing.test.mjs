@@ -99,3 +99,13 @@ test('JSON-LD guard catches nested redirects and preserves other services', () =
     assert.throws(() => checkHomeJsonLd(good + block(url)), /canonical/);
   assert.throws(() => checkHomeJsonLd(''), /Missing/);
 });
+test('a missing image or script is never cached, while a real one keeps the one-year cache', async () => {
+  const env = { ASSETS: { fetch: async request => {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/404') return new Response('missing', { headers: { 'Content-Type': 'text/html' } });
+    return new Response('x', { status: pathname.includes('gone') ? 404 : 200 });
+  } } };
+  const cache = async p => { const r = await worker.fetch(new Request('https://collective.nadaun.co' + p), env); return [r.status, r.headers.get('Cache-Control')]; };
+  for (const p of ['/starlogin/gone.webp', '/assets/gone.js']) assert.deepEqual(await cache(p), [404, 'no-store']);
+  for (const p of ['/starlogin/ive.webp', '/assets/app.js']) assert.deepEqual(await cache(p), [200, 'public, max-age=31536000, immutable']);
+});

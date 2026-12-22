@@ -92,7 +92,8 @@ export default {
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('X-Frame-Options', 'DENY');
     headers.set('Strict-Transport-Security', HSTS);
-    if (url.pathname.startsWith('/assets/') || url.pathname.endsWith('.webp')) headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // Errors must stay uncached: a 404 seen while a release spreads would otherwise stick in the browser for a year.
+    if (response.status < 400 && (url.pathname.startsWith('/assets/') || url.pathname.endsWith('.webp'))) headers.set('Cache-Control', 'public, max-age=31536000, immutable');
     return publicAdsResponse(new Response(response.body, { status: response.status, headers }), request);
   },
 };
