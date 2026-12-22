@@ -1,0 +1,106 @@
+{
+ "at": "2026-12-22T01:32:28.565Z",
+ "resolver": "1.1.1.1 / 8.8.8.8 (deploy PC still held a cached pre-deploy \"not found\" answer)",
+ "worker": "nadaun-www-redirect",
+ "version": "780f78f4-7e76-42a0-8c39-f04916deba66",
+ "total": 16,
+ "failed": 0,
+ "rows": [
+  {
+   "url": "https://www.nadaun.co/",
+   "status": 308,
+   "location": "https://nadaun.co/",
+   "ok": true
+  },
+  {
+   "url": "https://www.nadaun.co/contact?from=www",
+   "status": 308,
+   "location": "https://nadaun.co/contact?from=www",
+   "ok": true
+  },
+  {
+   "url": "https://www.nadaun.co/services-guide",
+   "status": 308,
+   "location": "https://nadaun.co/services-guide",
+   "ok": true
+  },
+  {
+   "url": "https://www.nadaun.co/no-such-page-xyz",
+   "status": 308,
+   "location": "https://nadaun.co/no-such-page-xyz",
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/contact",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/services-guide",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/robots.txt",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/sitemap.xml",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/no-such-page-xyz",
+   "status": 404,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/contact",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/services-guide",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/robots.txt",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/sitemap.xml",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/no-such-page-xyz",
+   "status": 404,
+   "location": null,
+   "ok": true
+  }
+ ]
+}

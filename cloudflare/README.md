@@ -28,4 +28,4 @@ For Cloudflare Git integration, the build command must perform these preparation
 
 ## www.nadaun.co redirect (2026-12-22)
 
-`www-redirect/` is a separate Worker (`nadaun-www-redirect`) that only sends `www.nadaun.co/*` to the same path on `nadaun.co` with 308. It does not build or change the main site. Deploy from a Cloudflare-authenticated PC inside `cloudflare/www-redirect`: `wrangler deploy --config wrangler.jsonc`, then `node verify-live.mjs` (exit 0). `before-20261222.json` is the pre-deploy record: www did not resolve. Undo: `wrangler delete --config wrangler.jsonc`.
+`www-redirect/` is a separate Worker (`nadaun-www-redirect`) that only sends `www.nadaun.co/*` to the same path on `nadaun.co` with 308. It does not build or change the main site. Deploy from a Cloudflare-authenticated PC inside `cloudflare/www-redirect`: `wrangler deploy --config wrangler.jsonc`, then `node verify-live.mjs` (exit 0). `before-20261222.json` is the pre-deploy record: www did not resolve. Undo: `wrangler delete --config wrangler.jsonc`. Deployed 2026-12-22 (version `780f78f4`); `after-20261222.json` is the post-deploy record: 16/16 passed.
