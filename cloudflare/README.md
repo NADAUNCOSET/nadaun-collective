@@ -25,3 +25,7 @@ Cloudflare documents direct static-asset requests as free/unlimited; Worker code
 `preparation-proof.json` records current source and public output hashes/bytes after an actual successful build. A successful build or dry run is not a live deployment or domain verification. The parent operator owns deployment, canonical hostname attachment and public verification.
 
 For Cloudflare Git integration, the build command must perform these preparation/install/build steps before `wrangler deploy --config cloudflare/wrangler.jsonc`. Account authorization and a successful Git-triggered deployment must be checked separately; adding this configuration does not establish Git integration.
+
+## www.nadaun.co redirect (2026-12-22)
+
+`www-redirect/` is a separate Worker (`nadaun-www-redirect`) that only sends `www.nadaun.co/*` to the same path on `nadaun.co` with 308. It does not build or change the main site. Deploy from a Cloudflare-authenticated PC inside `cloudflare/www-redirect`: `wrangler deploy --config wrangler.jsonc`, then `node verify-live.mjs` (exit 0). `before-20261222.json` is the pre-deploy record: www did not resolve. Undo: `wrangler delete --config wrangler.jsonc`.

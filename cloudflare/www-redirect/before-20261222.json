@@ -1,0 +1,103 @@
+{
+ "at": "2026-12-22T01:10:18.635Z",
+ "total": 16,
+ "failed": 4,
+ "rows": [
+  {
+   "url": "https://www.nadaun.co/",
+   "status": 0,
+   "error": "ENOTFOUND",
+   "ok": false
+  },
+  {
+   "url": "https://www.nadaun.co/contact?from=www",
+   "status": 0,
+   "error": "ENOTFOUND",
+   "ok": false
+  },
+  {
+   "url": "https://www.nadaun.co/services-guide",
+   "status": 0,
+   "error": "ENOTFOUND",
+   "ok": false
+  },
+  {
+   "url": "https://www.nadaun.co/no-such-page-xyz",
+   "status": 0,
+   "error": "ENOTFOUND",
+   "ok": false
+  },
+  {
+   "url": "https://nadaun.co/",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/contact",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/services-guide",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/robots.txt",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/sitemap.xml",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://nadaun.co/no-such-page-xyz",
+   "status": 404,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/contact",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/services-guide",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/robots.txt",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/sitemap.xml",
+   "status": 200,
+   "location": null,
+   "ok": true
+  },
+  {
+   "url": "https://collective.nadaun.co/no-such-page-xyz",
+   "status": 404,
+   "location": null,
+   "ok": true
+  }
+ ]
+}
