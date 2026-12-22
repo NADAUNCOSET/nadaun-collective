@@ -36,6 +36,12 @@ For Cloudflare Git integration, the build command must perform these preparation
 
 It also rejects page images that are not WebP, because only `*.webp` gets the one-year cache (favicons, the Apple touch icon and `nadaun_logo.png` are exempt). The original JPG/PNG files in `public/starlogin` and `public/earth_clouds.png` stay as sources and for pages already open. `RollingImages` in `ServiceHubV2.tsx` loads and decodes the next photo before switching, so a slow connection holds the current photo instead of showing an empty tile.
 
+## Sub-site links (2026-12-22)
+
+`sub-site-links.mjs` fails `build.mjs` when the compiled hub stops linking one of the separately deployed sub-sites (`photo`, `video`, `signage`, `shop`, `wedding`), or when a `*.nadaun.*` address is misspelled. nadaun.co is the front door, so a dropped link hides a whole business: `signage.nadaun.co` had been live with no entrance from the hub at all until the SIGNAGE links were added to `AboutBusinesses.tsx` and `public/services-guide.html`. Add a new public sub-site to `REQUIRED_SITES`; own addresses and the media bucket belong in `SUPPORT_HOSTS`. For a separate candidate folder run `node cloudflare/sub-site-links.mjs <candidate-folder>` before `wrangler deploy`. `node cloudflare/sub-site-links.mjs --live` reads the published hub, its compiled assets and `/services-guide`, then calls every linked address and exits 1 on anything that does not answer — run it after a release and on a routine check.
+
+Because Windows cannot build this project from the NAS path (`fs.realpathSync.native` turns the mapped drive back into a UNC path and Vite's root normalization then loses the leading slash), build from a local copy of `cloudflare/.build/source` and copy the output back. `_private/operations/signage-link-20261222/candidate-diff.mjs` compares a pre-change build with the changed one after erasing filename hashes, so a release can be shown to contain only the intended change.
+
 ## Image cache (2026-12-22)
 
 `cache-rules.mjs` owns the generated `_headers`. Content images (`*.webp`, `/assets/*`) keep one year; fixed-name icons and the search logo get one day so a replacement still reaches visitors. `build.mjs` fails when an image referenced by the compiled site has no positive `max-age`. For a separate candidate folder run `node cloudflare/cache-rules.mjs <candidate-folder> --write` before `wrangler deploy`. Do not add `/*.png`: Cloudflare joins duplicate headers from overlapping rules. List a new fixed name in `FIXED` instead.
