@@ -89,14 +89,14 @@ export const ITEMS: HubItem[] = [
     desc: '국내외 아티스트와 인플루언서, 유튜버 · 셀럽 · 왕홍의 협업을 기획합니다. 브랜드와 크리에이터의 적합성을 검토하고 캠페인 목적에 맞게 연결합니다.',
     color: '#FF6B35',
     rolling: [
-      { src: '/starlogin/aespa.jpg', name: 'aespa' },
-      { src: '/starlogin/ive.jpg', name: 'IVE' },
-      { src: '/starlogin/txt.jpg', name: 'TOMORROW X TOGETHER' },
-      { src: '/starlogin/lesserafim.jpg', name: 'LE SSERAFIM' },
-      { src: '/starlogin/babymonster.jpg', name: 'BABYMONSTER' },
-      { src: '/starlogin/straykids.jpg', name: 'Stray Kids' },
-      { src: '/starlogin/blackpink.jpg', name: 'BLACKPINK' },
-      { src: '/starlogin/zb1.jpg', name: 'ZEROBASEONE' },
+      { src: '/starlogin/aespa.webp', name: 'aespa' },
+      { src: '/starlogin/ive.webp', name: 'IVE' },
+      { src: '/starlogin/txt.webp', name: 'TOMORROW X TOGETHER' },
+      { src: '/starlogin/lesserafim.webp', name: 'LE SSERAFIM' },
+      { src: '/starlogin/babymonster.webp', name: 'BABYMONSTER' },
+      { src: '/starlogin/straykids.webp', name: 'Stray Kids' },
+      { src: '/starlogin/blackpink.webp', name: 'BLACKPINK' },
+      { src: '/starlogin/zb1.webp', name: 'ZEROBASEONE' },
     ],
     links: [{ label: 'GLOBAL AGENCY', overlay: 'starlogin' }],
   },
@@ -131,9 +131,15 @@ const RollingImages: React.FC<{ items: RollingItem[]; active: boolean; color: st
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     if (!active) return; // 선택된 타일만 롤링
-    const t = setInterval(() => setIdx((i) => (i + 1) % items.length), 1500);
-    return () => clearInterval(t);
-  }, [items.length, active]);
+    // 다음 사진을 미리 받아 디코딩까지 끝난 뒤에 넘김 (느린 회선에서 빈 타일이 보이지 않게)
+    const next = (idx + 1) % items.length;
+    let live = true;
+    const img = new Image();
+    img.src = items[next].src;
+    const ready = img.decode().catch(() => {});
+    const t = window.setTimeout(() => { ready.then(() => { if (live) setIdx(next); }); }, 1500);
+    return () => { live = false; window.clearTimeout(t); };
+  }, [idx, items, active]);
   return (
     <div className="absolute inset-0 overflow-hidden">
       <AnimatePresence initial={false}>

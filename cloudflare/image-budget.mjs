@@ -5,6 +5,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const IMAGE_BUDGET_BYTES = 500_000;
+// Only *.webp gets the one-year browser cache, so page images must use it. Icons and the search logo stay PNG.
+const PNG_ALLOWED = /^\/(?:favicon-\d+|apple-touch-icon|nadaun_logo)\.png$/;
 const OWN = new Set(['collective.nadaun.co', 'nadaun.co']);
 const REMOTE = new Set(['media.nadaun.co']);
 const REF = /(?:https?:)?\/{1,2}[^\s"'`()<>\\,]+?\.(?:jpe?g|png|webp|avif|gif)(?![\w.])/gi;
@@ -43,6 +45,7 @@ export async function checkImageBudget(output, { limit = IMAGE_BUDGET_BYTES, fet
     if (bytes > limit) errors.push(`${ref} is ${bytes} bytes (limit ${limit})`);
   };
   for (const ref of local) {
+    if (!ref.endsWith('.webp') && !PNG_ALLOWED.test(ref)) errors.push(`${ref} is not WebP, so browsers download it again on every visit`);
     const stat = await fs.stat(path.join(output, ref)).catch(() => null);
     if (stat) judge(ref, stat.size); else errors.push(`${ref} is missing from the build`);
   }

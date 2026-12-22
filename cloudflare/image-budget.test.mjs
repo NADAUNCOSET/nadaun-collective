@@ -31,6 +31,11 @@ test('large unreferenced originals do not block a release', async t => {
   const dir = await site(t, { 'index.html': '<img src="/a.webp">', 'a.webp': 'x', 'original.jpg': Buffer.alloc(600_000) });
   assert.equal((await checkImageBudget(dir)).images, 1);
 });
+test('page images must be WebP while icons and the search logo may stay PNG', async t => {
+  const icons = await site(t, { 'index.html': '"/favicon-32.png" "/apple-touch-icon.png" "https://collective.nadaun.co/nadaun_logo.png"', 'favicon-32.png': 'x', 'apple-touch-icon.png': 'x', 'nadaun_logo.png': 'x' });
+  assert.equal((await checkImageBudget(icons)).images, 3);
+  await assert.rejects(checkImageBudget(await site(t, { 'assets/app.js': '"/starlogin/ive.jpg"', 'starlogin/ive.jpg': 'x' })), /ive\.jpg is not WebP/);
+});
 test('missing local files and oversized, failed or unmeasured media images are rejected', async t => {
   await assert.rejects(checkImageBudget(await site(t, { 'index.html': '"/gone.webp"' })), /missing from the build/);
   const dir = await site(t, { 'index.html': '"https://media.nadaun.co/w/27.jpg"' });

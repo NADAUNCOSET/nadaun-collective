@@ -466,7 +466,7 @@ const RealGlobe: React.FC<{ progressRef: React.MutableRefObject<number> }> = ({ 
   const { camera, size } = useThree();
 
   const [dayMap, cloudMap] = useLoader(THREE.TextureLoader, [
-    '/earth_day_8k.webp', '/earth_clouds.png',
+    '/earth_day_8k.webp', '/earth_clouds.webp',
   ]);
   dayMap.colorSpace = THREE.SRGBColorSpace;
   dayMap.anisotropy = 8;
