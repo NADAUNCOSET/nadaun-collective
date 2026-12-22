@@ -22,7 +22,7 @@ export function imageRefs(text) {
   return { local, remote };
 }
 
-async function textFiles(dir) {
+export async function textFiles(dir) {
   const found = [];
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
