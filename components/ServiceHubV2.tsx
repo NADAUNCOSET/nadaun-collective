@@ -114,7 +114,7 @@ export const ITEMS: HubItem[] = [
       { src: 'https://media.nadaun.co/wedding/gallery/12.jpg', name: '스카이', pos: 'center 30%' },
       { src: 'https://media.nadaun.co/wedding/gallery/25.jpg', name: '골든아워', pos: 'center' },
       { src: 'https://media.nadaun.co/wedding/gallery/22.jpg', name: '포레스트', pos: 'center' },
-      { src: 'https://media.nadaun.co/wedding/gallery/27.jpg', name: '론 스냅', pos: 'center' },
+      { src: 'https://media.nadaun.co/wedding/gallery/27-w1085.webp', name: '론 스냅', pos: 'center' },
     ],
     links: [{ label: 'WEDDING', url: 'https://wedding.nadaun.co' }],
   },

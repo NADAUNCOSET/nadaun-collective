@@ -1,4 +1,5 @@
 import { checkHomeJsonLd } from './jsonld-guard.mjs';
+import { checkImageBudget } from './image-budget.mjs';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,6 +61,7 @@ async function inspect(dir) {
 await inspect(output);
 const html = await fs.readFile(path.join(output, 'index.html'), 'utf8');
 checkHomeJsonLd(html);
+await checkImageBudget(output);
 const entry = html.match(/<script\b[^>]*\bsrc="(\/assets\/[^\"]+)"/);
 if (!entry || !entry[1].startsWith('/assets/')) throw new Error('Compiled browser entry is missing');
 await fs.access(path.join(output, entry[1]));
