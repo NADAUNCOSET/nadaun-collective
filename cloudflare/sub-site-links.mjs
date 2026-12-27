@@ -67,10 +67,14 @@ export async function checkSubSiteLinks(output) {
   return { hosts: [...links.keys()].sort(), required: REQUIRED_SITES.length, addresses: [...links.values()].reduce((n, x) => n + x.size, 0) };
 }
 
-const read = async (url, fetcher) => {
+const read = async (url, fetcher, asset = false) => {
   const response = await fetcher(url, { signal: AbortSignal.timeout(20_000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+  if (asset && /^text\/html\b/i.test(response.headers?.get('content-type') || ''))
+    throw new Error('unexpected HTML');
+  const text = await response.text();
+  if (!text.trim()) throw new Error('empty response');
+  return text;
 };
 
 /** Live check: read the published hub, then confirm every linked address answers. */
@@ -79,14 +83,23 @@ export async function checkLiveSubSiteLinks({ site = 'https://nadaun.co/', fetch
   const shell = await read(site, fetcher);
   const assets = [...shell.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map(m => origin + m[1]);
   const pages = extraPages.map(page => origin + page);
-  const texts = [shell, ...await Promise.all([...assets, ...pages].map(url => read(url, fetcher).catch(() => '')))];
+  const failures = [];
+  const sources = [...new Set([...assets, ...pages])];
+  const texts = [shell, ...await Promise.all(sources.map(async url => {
+    try {
+      return await read(url, fetcher, assets.includes(url));
+    } catch (error) {
+      failures.push(url + ': ' + (error.name === 'Error' ? error.message : error.name));
+      return '';
+    }
+  }))];
   const links = new Map();
   for (const text of texts)
     for (const [host, urls] of siteLinks(text)) {
       if (!links.has(host)) links.set(host, new Set());
       urls.forEach(url => links.get(host).add(url));
     }
-  const errors = judge(links);
+  const errors = [...failures, ...judge(links)];
   const addresses = [...links.values()].flatMap(urls => [...urls]).sort();
   const checked = await Promise.all(addresses.map(async url => {
     try {

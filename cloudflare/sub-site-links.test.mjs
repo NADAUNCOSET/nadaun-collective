@@ -69,3 +69,22 @@ test('the live check reports a sub-site whose own address stops answering', asyn
   const report = await checkLiveSubSiteLinks({ site: 'https://nadaun.co/', fetcher, extraPages: [] });
   assert.deepEqual(report.problems, ['https://signage.nadaun.co/ answers HTTP 522']);
 });
+
+test('other links cannot hide a failed script, HTML fallback or missing guide', async () => {
+  const fetcher = async url => {
+    const path = new URL(url).pathname;
+    if (url === 'https://nadaun.co/') return new Response(
+      ALL + '<script src="/assets/app.js"></script><link href="/assets/app.css">');
+    if (path === '/assets/app.js') return new Response('gone', { status: 404 });
+    if (path === '/assets/app.css') return new Response('<html></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    if (path === '/services-guide') throw new DOMException('timeout', 'TimeoutError');
+    return new Response('ok');
+  };
+  const result = await checkLiveSubSiteLinks({ fetcher });
+  assert.deepEqual(result.problems, [
+    'https://nadaun.co/assets/app.css: unexpected HTML',
+    'https://nadaun.co/assets/app.js: HTTP 404',
+    'https://nadaun.co/services-guide: TimeoutError',
+  ]);
+  assert.equal(result.addresses.length, REQUIRED_SITES.length);
+});
