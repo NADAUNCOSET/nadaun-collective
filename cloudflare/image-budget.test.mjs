@@ -14,7 +14,7 @@ const site = async (t, files) => {
   }
   return dir;
 };
-const head = (bytes, status = 200) => async () => new Response(null, { status, headers: bytes ? { 'content-length': String(bytes) } : {} });
+const head = (bytes, status = 200) => async () => new Response(null, { status, headers: bytes ? { 'content-length': String(bytes), 'content-type': 'image/jpeg; charset=binary' } : {} });
 
 test('references are read from compiled code, own absolute URLs and CSS', () => {
   const { local, remote } = imageRefs('["/earth.webp","/a.png"];url(/bg.jpg) "https://collective.nadaun.co/og.webp?v=1" "https://media.nadaun.co/w/27.jpg" "https://example.com/x.jpg"');
@@ -45,3 +45,13 @@ test('missing local files and oversized, failed or unmeasured media images are r
   await assert.rejects(checkImageBudget(dir, { fetcher: async () => { throw new Error('offline'); } }), /could not be read/);
   assert.equal((await checkImageBudget(dir, { fetcher: head(286_130) })).images, 1);
 });
+
+for (const [status, type] of [[200, 'text/html'], [200, 'application/json'], [206, 'image/webp']]) {
+  test(`rejects a misleading small media response (${status} ${type})`, async t => {
+    const dir = await site(t, { 'index.html': '"https://media.nadaun.co/a.webp"' });
+    const fetcher = async () => new Response(null, { status, headers: {
+      'content-length': '120', 'content-type': type,
+    } });
+    await assert.rejects(checkImageBudget(dir, { fetcher }), /unexpected media response/);
+  });
+}

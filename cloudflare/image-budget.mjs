@@ -53,11 +53,14 @@ export async function checkImageBudget(output, { limit = IMAGE_BUDGET_BYTES, fet
     try {
       const response = await fetcher(ref, { method: 'HEAD', signal: AbortSignal.timeout(15_000) });
       const bytes = Number(response.headers.get('content-length'));
-      if (!response.ok || !bytes) errors.push(`${ref} size could not be read (HTTP ${response.status})`);
+      const type = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (!response.ok || !Number.isSafeInteger(bytes) || bytes <= 0) errors.push(`${ref} size could not be read (HTTP ${response.status})`);
+      else if (response.status !== 200 || !/^image\/(?:webp|jpeg|png|gif|avif)$/.test(type))
+        errors.push(`${ref} unexpected media response (HTTP ${response.status}, ${type || 'missing content-type'})`);
       else judge(ref, bytes);
     } catch (error) { errors.push(`${ref} size could not be read (${error.name})`); }
   }));
-  if (errors.length) throw new Error('Image budget failed. Export a smaller WebP under a new filename:\n' + errors.sort().join('\n'));
+  if (errors.length) throw new Error('Image budget failed. Check file availability, response type and size:\n' + errors.sort().join('\n'));
   sizes.sort((a, b) => b.bytes - a.bytes);
   return { images: sizes.length, limit, largest: sizes[0] ?? null };
 }
